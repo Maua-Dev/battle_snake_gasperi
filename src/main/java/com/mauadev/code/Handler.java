@@ -148,6 +148,7 @@ public class Handler implements RequestHandler<APIGatewayProxyRequestEvent, APIG
         Move mv = handle_direction.chooseMove(board, you);
 
         Map<String, String> move = new HashMap<>();
+        System.out.println("[MOVE] escolhi = " + mv.toApiMove());
         move.put("move", mv.toApiMove());
 
         return move;
