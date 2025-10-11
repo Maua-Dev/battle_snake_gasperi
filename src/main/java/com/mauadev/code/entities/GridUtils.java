@@ -34,19 +34,30 @@ public class GridUtils {
     return res;
   }
 
-  public static boolean wouldLoseHeadToHead(Board b, Snake you, Coordinate myNext) {
-    int myLen = you.getLength();
-    for (Snake s : b.getSnakes()) {
-      if (s == you) continue;
-      Coordinate eh = s.getHead();
-      Coordinate[] enemyNexts = new Coordinate[] {
-        CoordUtils.up(eh), CoordUtils.down(eh), CoordUtils.left(eh), CoordUtils.right(eh)
-      };
-      for (Coordinate en : enemyNexts) {
-        if (!inBounds(b, en)) continue;
-        if (en.getX()==myNext.getX() && en.getY()==myNext.getY() && s.getLength()>=myLen) return true;
+public static boolean wouldLoseHeadToHead(Board b, Snake you, Coordinate myNext) {
+  int myLen = you.getLength();
+  String myId = you.getId();
+
+  for (Snake s : b.getSnakes()) {
+    // pule a *sua* cobra: compare por ID (não por referência)
+    if (myId != null && myId.equals(s.getId())) continue;
+
+    Coordinate eh = s.getHead();
+    Coordinate[] enemyNexts = new Coordinate[] {
+      new Coordinate(eh.getX(), eh.getY() + 1), // UP
+      new Coordinate(eh.getX(), eh.getY() - 1), // DOWN
+      new Coordinate(eh.getX() - 1, eh.getY()), // LEFT
+      new Coordinate(eh.getX() + 1, eh.getY())  // RIGHT
+    };
+
+    for (Coordinate en : enemyNexts) {
+      if (!inBounds(b, en)) continue;
+      // se o inimigo pode cair na MESMA célula e tem tamanho >= ao seu, você perde o head-to-head
+      if (en.getX() == myNext.getX() && en.getY() == myNext.getY() && s.getLength() >= myLen) {
+        return true;
       }
     }
-    return false;
   }
+  return false;
+}
 }

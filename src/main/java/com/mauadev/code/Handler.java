@@ -76,10 +76,10 @@ public class Handler implements RequestHandler<APIGatewayProxyRequestEvent, APIG
     private Map<String, String> handleInfo() {
         Map<String, String> info = new HashMap<>();
         info.put("apiversion", "1");
-        info.put("author", "Leo");
-        info.put("color", "#888888"); // Ex: Cinza
-        info.put("head", "default");
-        info.put("tail", "default");
+        info.put("author", "gasperi");
+        info.put("color", "#E80978"); // Ex: Cinza
+        info.put("head", "tiger-king");
+        info.put("tail", "tiger-tail");
         return info;
     }
 
@@ -95,38 +95,7 @@ public class Handler implements RequestHandler<APIGatewayProxyRequestEvent, APIG
      * Chamado a cada turno para decidir o movimento. 🕹️
      */
     private Map<String, String> handleMove(APIGatewayProxyRequestEvent request, Context context) {
-        // AQUI VAI A LÓGICA DA SUA COBRA!
-        // O corpo da requisição (request.getBody()) contém o estado atual do tabuleiro.
-        // Você deve analisá-lo para tomar uma decisão inteligente.
-
-        // Exemplo de um objeto tabuleiro:
-        // {
-        // "height": 11,
-        // "width": 11,
-        // "food": [
-        //     {"x": 5, "y": 5},
-        //     {"x": 9, "y": 0},
-        //     {"x": 2, "y": 6}
-        // ],
-        // "hazards": [
-        //     {"x": 0, "y": 0},
-        //     {"x": 0, "y": 1},
-        //     {"x": 0, "y": 2}
-        // ],
-        // "snakes": [
-        //     {"id": "snake-one", ... },
-        //     {"id": "snake-two", ... },
-        //     {"id": "snake-three", ... }
-        // ]
-        // }
-
-        // O tabuleiro deve ser acessado usando: 
-        // Type mapType = new TypeToken<Map<String, String>>() {}.getType();
-        // Map<String, String> body = gson.fromJson(response.getBody(), mapType);
-        
-        // Exemplo de lógica muito simples: sempre se mover para cima.
-        // CUIDADO: Isso fará sua cobra bater na parede rapidamente!
-
+ 
         String requestBody = request.getBody();
         GameState gameState = gson.fromJson(requestBody, GameState.class);
         Board board = gameState.getBoard();
@@ -140,9 +109,6 @@ public class Handler implements RequestHandler<APIGatewayProxyRequestEvent, APIG
             Coordinate firstFood = board.getFood().get(0);
             System.out.println("Comida mais próxima em: (" + firstFood.getX() + ", " + firstFood.getY() + ")");
         }
-
-        // Lógica do movimento (exemplo simples)
-        // Agora que você tem o estado do jogo, pode implementar uma lógica mais inteligente aqui.
 
         Decision handle_direction = new Decision();
         Move mv = handle_direction.chooseMove(board, you);
