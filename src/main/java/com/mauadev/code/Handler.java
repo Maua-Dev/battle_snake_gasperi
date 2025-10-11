@@ -7,7 +7,9 @@ import com.amazonaws.services.lambda.runtime.events.APIGatewayProxyResponseEvent
 import com.google.gson.Gson;
 import com.mauadev.code.entities.Board;
 import com.mauadev.code.entities.Coordinate;
+import com.mauadev.code.entities.Decision;
 import com.mauadev.code.entities.GameState;
+import com.mauadev.code.entities.Move;
 import com.mauadev.code.entities.Snake;
 
 import java.util.Collections;
@@ -142,9 +144,11 @@ public class Handler implements RequestHandler<APIGatewayProxyRequestEvent, APIG
         // Lógica do movimento (exemplo simples)
         // Agora que você tem o estado do jogo, pode implementar uma lógica mais inteligente aqui.
 
+        Decision handle_direction = new Decision();
+        Move mv = handle_direction.chooseMove(board, you);
+
         Map<String, String> move = new HashMap<>();
-        move.put("move", "up");
-        move.put("shout", "Estou indo para cima!"); // Opcional
+        move.put("move", mv.toApiMove());
 
         return move;
     }
