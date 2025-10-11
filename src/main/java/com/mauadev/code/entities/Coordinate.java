@@ -12,7 +12,7 @@ public final class Coordinate {
   public int getX() { return x; }
   public int getY() { return y; }
 
-  /** Retorna um novo Coordinate transladado. */
+
   public Coordinate translate(int dx, int dy) {
     return new Coordinate(x + dx, y + dy);
   }

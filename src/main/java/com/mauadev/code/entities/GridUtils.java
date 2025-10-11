@@ -39,7 +39,7 @@ public static boolean wouldLoseHeadToHead(Board b, Snake you, Coordinate myNext)
   String myId = you.getId();
 
   for (Snake s : b.getSnakes()) {
-    // pule a *sua* cobra: compare por ID (não por referência)
+
     if (myId != null && myId.equals(s.getId())) continue;
 
     Coordinate eh = s.getHead();
@@ -52,7 +52,7 @@ public static boolean wouldLoseHeadToHead(Board b, Snake you, Coordinate myNext)
 
     for (Coordinate en : enemyNexts) {
       if (!inBounds(b, en)) continue;
-      // se o inimigo pode cair na MESMA célula e tem tamanho >= ao seu, você perde o head-to-head
+
       if (en.getX() == myNext.getX() && en.getY() == myNext.getY() && s.getLength() >= myLen) {
         return true;
       }
