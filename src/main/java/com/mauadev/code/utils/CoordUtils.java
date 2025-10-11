@@ -1,4 +1,7 @@
-package com.mauadev.code.entities;
+package com.mauadev.code.utils;
+
+import com.mauadev.code.entities.Coordinate;
+import com.mauadev.code.entities.Move;
 
 public final class CoordUtils {
   private CoordUtils(){}

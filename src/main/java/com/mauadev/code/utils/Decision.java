@@ -1,12 +1,17 @@
-package com.mauadev.code.entities;
+package com.mauadev.code.utils;
 
 import java.util.*;
+
+import com.mauadev.code.entities.Board;
+import com.mauadev.code.entities.Coordinate;
+import com.mauadev.code.entities.GridUtils;
+import com.mauadev.code.entities.Move;
+import com.mauadev.code.entities.Snake;
 
 public class Decision {
 
   public Move chooseMove(Board board, Snake you) {
     Coordinate head = you.getHead();
-
 
     List<Move> legal = new ArrayList<>();
     Set<String> occNow = GridUtils.occupied(board);
@@ -17,22 +22,18 @@ public class Decision {
       occNow.remove(CoordUtils.key(myBody.get(myBody.size() - 1)));
     }
 
-
     Coordinate neck = (myBody.size() >= 2) ? myBody.get(1) : null;
 
     for (Move mv : Move.values()) {
       Coordinate nh = CoordUtils.step(head, mv);
       if (!GridUtils.inBounds(board, nh)) continue;
 
-
-      if (neck != null && equalsCoord(nh, neck)) continue;
-
+      if (neck != null && equalsCoord(nh, neck)) continue; 
       if (occNow.contains(CoordUtils.key(nh))) continue;
       if (GridUtils.wouldLoseHeadToHead(board, you, nh)) continue;
       legal.add(mv);
     }
     if (legal.isEmpty()) return Move.UP;
-
 
     boolean hungry = you.getHealth() < 80;
     if (hungry) {
@@ -55,6 +56,10 @@ public class Decision {
     for (Move mv : legal) {
       Coordinate nh = CoordUtils.step(head, mv);
       Set<String> blocked = Simulator.blockedAfterYourMove(board, you, mv);
+
+
+      blocked.addAll(GridUtils.threatZonesForFlood(board, you));
+
       int area = FloodFill.area(board, nh, blocked);
 
       int tie = 0;

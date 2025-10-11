@@ -1,7 +1,13 @@
-package com.mauadev.code.entities;
+package com.mauadev.code.utils;
 
 import java.util.List;
 import java.util.Set;
+
+import com.mauadev.code.entities.Board;
+import com.mauadev.code.entities.Coordinate;
+import com.mauadev.code.entities.GridUtils;
+import com.mauadev.code.entities.Move;
+import com.mauadev.code.entities.Snake;
 
 public class Simulator {
       private Simulator(){}

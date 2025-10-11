@@ -5,8 +5,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.mauadev.code.utils.CoordUtils;
+
 public class GridUtils {
-      private GridUtils(){}
+  private GridUtils(){}
 
   public static boolean inBounds(Board b, Coordinate p) {
     return p.getX() >= 0 && p.getX() < b.getWidth() && p.getY() >= 0 && p.getY() < b.getHeight();
@@ -34,30 +36,56 @@ public class GridUtils {
     return res;
   }
 
-public static boolean wouldLoseHeadToHead(Board b, Snake you, Coordinate myNext) {
-  int myLen = you.getLength();
-  String myId = you.getId();
 
-  for (Snake s : b.getSnakes()) {
+  public static boolean wouldLoseHeadToHead(Board b, Snake you, Coordinate myNext) {
+    int myLen = you.getLength();
+    String myId = you.getId();
 
-    if (myId != null && myId.equals(s.getId())) continue;
+    for (Snake s : b.getSnakes()) {
+      if (myId != null && myId.equals(s.getId())) continue; 
 
-    Coordinate eh = s.getHead();
-    Coordinate[] enemyNexts = new Coordinate[] {
-      new Coordinate(eh.getX(), eh.getY() + 1), // UP
-      new Coordinate(eh.getX(), eh.getY() - 1), // DOWN
-      new Coordinate(eh.getX() - 1, eh.getY()), // LEFT
-      new Coordinate(eh.getX() + 1, eh.getY())  // RIGHT
-    };
+      Coordinate eh = s.getHead();
+      Coordinate[] enemyNexts = new Coordinate[] {
+        new Coordinate(eh.getX(), eh.getY() + 1), 
+        new Coordinate(eh.getX(), eh.getY() - 1), 
+        new Coordinate(eh.getX() - 1, eh.getY()),
+        new Coordinate(eh.getX() + 1, eh.getY()) 
+      };
 
-    for (Coordinate en : enemyNexts) {
-      if (!inBounds(b, en)) continue;
-
-      if (en.getX() == myNext.getX() && en.getY() == myNext.getY() && s.getLength() >= myLen) {
-        return true;
+      for (Coordinate en : enemyNexts) {
+        if (!inBounds(b, en)) continue;
+        if (en.getX() == myNext.getX() && en.getY() == myNext.getY() && s.getLength() >= myLen) {
+          return true;
+        }
       }
     }
+    return false;
   }
-  return false;
-}
+
+
+  public static Set<String> threatZonesForFlood(Board b, Snake you) {
+    Set<String> threats = new HashSet<>();
+    int myLen = you.getLength();
+    String myId = you.getId();
+
+    for (Snake s : b.getSnakes()) {
+      if (myId != null && myId.equals(s.getId())) continue; 
+      if (s.getLength() <= myLen) continue; 
+
+      Coordinate h = s.getHead();
+      Coordinate[] adj = new Coordinate[] {
+        new Coordinate(h.getX(), h.getY() + 1), 
+        new Coordinate(h.getX(), h.getY() - 1), 
+        new Coordinate(h.getX() - 1, h.getY()),
+        new Coordinate(h.getX() + 1, h.getY()) 
+      };
+
+      for (Coordinate c : adj) {
+        if (inBounds(b, c)) {
+          threats.add(CoordUtils.key(c));
+        }
+      }
+    }
+    return threats;
+  }
 }

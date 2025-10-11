@@ -1,9 +1,13 @@
-package com.mauadev.code.entities;
+package com.mauadev.code.utils;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
+
+import com.mauadev.code.entities.Board;
+import com.mauadev.code.entities.Coordinate;
+import com.mauadev.code.entities.GridUtils;
 
 public class FloodFill {
      private FloodFill(){}

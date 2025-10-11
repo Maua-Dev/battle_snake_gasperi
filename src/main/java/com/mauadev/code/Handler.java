@@ -7,10 +7,10 @@ import com.amazonaws.services.lambda.runtime.events.APIGatewayProxyResponseEvent
 import com.google.gson.Gson;
 import com.mauadev.code.entities.Board;
 import com.mauadev.code.entities.Coordinate;
-import com.mauadev.code.entities.Decision;
 import com.mauadev.code.entities.GameState;
 import com.mauadev.code.entities.Move;
 import com.mauadev.code.entities.Snake;
+import com.mauadev.code.utils.Decision;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -114,7 +114,6 @@ public class Handler implements RequestHandler<APIGatewayProxyRequestEvent, APIG
         Move mv = handle_direction.chooseMove(board, you);
 
         Map<String, String> move = new HashMap<>();
-        System.out.println("[MOVE] escolhi = " + mv.toApiMove());
         move.put("move", mv.toApiMove());
 
         return move;
