@@ -4,7 +4,6 @@ import java.util.*;
 
 public class Decision {
 
-
   public Move chooseMove(Board board, Snake you) {
     Coordinate head = you.getHead();
 
@@ -12,11 +11,22 @@ public class Decision {
     List<Move> legal = new ArrayList<>();
     Set<String> occNow = GridUtils.occupied(board);
     List<Coordinate> myBody = you.getBody();
-    if (!myBody.isEmpty()) occNow.remove(CoordUtils.key(myBody.get(myBody.size() - 1))); 
+
+
+    if (!myBody.isEmpty()) {
+      occNow.remove(CoordUtils.key(myBody.get(myBody.size() - 1)));
+    }
+
+
+    Coordinate neck = (myBody.size() >= 2) ? myBody.get(1) : null;
 
     for (Move mv : Move.values()) {
       Coordinate nh = CoordUtils.step(head, mv);
       if (!GridUtils.inBounds(board, nh)) continue;
+
+
+      if (neck != null && equalsCoord(nh, neck)) continue;
+
       if (occNow.contains(CoordUtils.key(nh))) continue;
       if (GridUtils.wouldLoseHeadToHead(board, you, nh)) continue;
       legal.add(mv);
@@ -48,7 +58,7 @@ public class Decision {
       int area = FloodFill.area(board, nh, blocked);
 
       int tie = 0;
-      if (hungry) { 
+      if (hungry) {
         Coordinate nf = nearestFood(board, nh);
         if (nf != null) tie += (100 - CoordUtils.manhattan(nh, nf));
       }
